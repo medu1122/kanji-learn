@@ -1,0 +1,5 @@
+Generated Japanese word audio uses HTS Voice “Mei” from the MMDAgent Project Team
+and Nagoya Institute of Technology, Department of Computer Science (2009–2013).
+https://www.mmdagent.jp/
+Voice model licensed under CC BY 3.0 https://creativecommons.org/licenses/by/3.0/
+Word audio was synthesized with Open JTalk at reduced speed and encoded as MP3.
