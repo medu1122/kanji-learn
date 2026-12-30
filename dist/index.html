@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#17142a">
+  <meta name="theme-color" content="#f8f7fc">
   <meta name="description" content="Học Kanji theo bài với thẻ nhớ, trắc nghiệm và luyện viết.">
   <title>Kanji Studio</title>
   <link rel="stylesheet" href="style.css">
@@ -11,45 +11,38 @@
   <script defer src="app.js"></script>
 </head>
 <body>
-  <div class="shell">
-    <aside class="sidebar" aria-label="Điều hướng">
-      <div class="brand"><span class="brand-mark" lang="ja">字</span><span>Kanji Studio</span></div>
-      <div class="nav-caption">ÔN KANJI N5</div>
-      <div id="lessons" class="lessons"></div>
-      <button id="add-lesson" class="side-add"><span data-icon="plus"></span> Thêm bài học</button>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand"><span class="brand-mark" lang="ja" aria-hidden="true">字</span><span>Kanji Studio</span></div>
+      <div class="lesson-controls">
+        <select id="lesson-picker" aria-label="Chọn bài học"></select>
+        <button class="btn" id="add-lesson" title="Thêm bài học"><span data-icon="plus"></span> Thêm bài</button>
+      </div>
+      <button id="auto" class="voice-toggle" role="switch" aria-checked="true"><span data-icon="sound"></span><span>Tự động đọc</span><span class="switch" aria-hidden="true"></span></button>
+    </div>
+  </header>
+  <main class="content">
+    <div class="lesson-heading">
+      <h1 id="lesson-title">Ôn Kanji N5</h1>
+      <p id="lesson-count">158 từ vựng</p>
+    </div>
+    <nav id="modes" class="modes" aria-label="Chế độ học">
+      <button data-mode="cards"><span data-icon="cards"></span> Thẻ học</button>
+      <button data-mode="quiz"><span data-icon="quiz"></span> Trắc nghiệm</button>
+      <button data-mode="write"><span data-icon="pen"></span> Luyện viết</button>
+      <button data-mode="list"><span data-icon="list"></span> Từ vựng</button>
+    </nav>
+    <section id="workspace" aria-label="Khu vực luyện tập"></section>
+    <div class="audio-status" id="audio-status" role="status"></div>
+    <details class="study-progress">
+      <summary>Tiến độ và từ hay sai</summary>
+      <div id="metrics" class="metrics"></div>
       <div class="ranking">
-        <div class="rank-title"><span data-icon="chart"></span><h2>Từ hay sai</h2></div>
+        <h2>Từ hay sai</h2>
         <div id="ranking"></div>
       </div>
-      <div class="sidebar-foot"><span data-icon="save"></span> Tiến độ lưu trên thiết bị</div>
-    </aside>
-    <main>
-      <header class="topbar">
-        <div class="crumb">Bài học <span aria-hidden="true">/</span> <strong id="crumb-lesson">Tổng hợp N5</strong></div>
-        <button id="auto" class="voice-toggle" role="switch" aria-checked="true"><span data-icon="sound"></span><span>Tự động đọc</span><span class="switch" aria-hidden="true"></span></button>
-      </header>
-      <div class="mobile-lessons"><select id="mobile-lesson" aria-label="Chọn bài học"></select><button class="btn" id="mobile-add"><span data-icon="plus"></span> Thêm bài</button></div>
-      <div class="content">
-        <section class="hero">
-          <div class="hero-info">
-            <div class="hero-kicker" id="hero-kicker">TỔNG HỢP N5</div>
-            <h1 id="lesson-title">Ôn Kanji N5</h1>
-            <p id="hero-count">158 từ vựng</p>
-          </div>
-          <div class="hero-glyph" lang="ja" aria-hidden="true"><span>学</span><i></i></div>
-        </section>
-        <div class="metrics" id="metrics"></div>
-        <nav id="modes" class="modes" aria-label="Chế độ học">
-          <button data-mode="cards"><span data-icon="cards"></span> Thẻ học</button>
-          <button data-mode="quiz"><span data-icon="quiz"></span> Trắc nghiệm</button>
-          <button data-mode="write"><span data-icon="pen"></span> Luyện viết</button>
-          <button data-mode="list"><span data-icon="list"></span> Từ vựng</button>
-        </nav>
-        <section id="workspace" aria-label="Khu vực luyện tập"></section>
-        <div class="audio-status" id="audio-status" role="status"></div>
-      </div>
-    </main>
-  </div>
+    </details>
+  </main>
   <dialog id="lesson-editor">
     <form id="lesson-form">
       <div class="editor-head"><h2 id="editor-title">Thêm bài học</h2><button type="button" id="close-editor" class="icon-btn" aria-label="Đóng" data-icon="close"></button></div>

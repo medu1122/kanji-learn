@@ -329,20 +329,11 @@ const progress = (current, total) => '<div class="progress" role="progressbar" a
 function renderOverview() {
   const words = lesson.words;
   const ordered = words.filter(isWrong).sort((first, second) => stat(second).wrong - stat(first).wrong || stat(first).correct - stat(second).correct);
-  const hasFocus = document.activeElement?.dataset.lesson;
-  const collectionButtons = items => items.map(item =>
-    '<button class="lesson-link" data-lesson="' + item.number + '" aria-current="' + (item === lesson) + '"><span>' +
-    collectionLabel(item) + '</span><span>' + item.words.length + ' từ</span></button>').join('');
-  $('#lessons').innerHTML = collectionButtons(reviewCollections) +
-    '<div class="nav-caption lesson-group-caption">BÀI HỌC</div>' + collectionButtons(lessons);
-  if (hasFocus) $('#lessons [data-lesson="' + hasFocus + '"]')?.focus();
-  $('#mobile-lesson').innerHTML = studyCollections().map(item => '<option value="' + item.number + '"' +
+  const picker = $('#lesson-picker');
+  picker.innerHTML = studyCollections().map(item => '<option value="' + item.number + '"' +
     (item === lesson ? ' selected' : '') + '>' + collectionLabel(item) + '</option>').join('');
-  $('#crumb-lesson').textContent = collectionLabel(lesson);
-  $('#hero-kicker').textContent = collectionLabel(lesson).toUpperCase();
   $('#lesson-title').textContent = lesson.name;
-  $('#hero-count').textContent = words.length + ' từ vựng';
-  $('.hero-glyph span').textContent = [...words[0].kanji][0];
+  $('#lesson-count').textContent = words.length + ' từ vựng';
   const metrics = [[words.length,'Từ vựng','book'],[words.filter(learned).length,'Đã thuộc','check'],[ordered.length,'Từ từng sai','flag']];
   $('#metrics').innerHTML = metrics.map(([value,label,glyph]) =>
     '<div class="metric"><span class="stat-icon">' + icon(glyph) + '</span><div><strong>' + value + '</strong><small>' + label + '</small></div></div>').join('');
@@ -777,10 +768,6 @@ $('#workspace').addEventListener('change',event => {
   autoReadCurrent();
 });
 
-$('#lessons').addEventListener('click',event => {
-  const button = event.target.closest('[data-lesson]');
-  if (button && Number(button.dataset.lesson) !== lesson.number) setLesson(Number(button.dataset.lesson));
-});
 $('#modes').addEventListener('click',event => {
   const button = event.target.closest('[data-mode]');
   if (!button || button.dataset.mode === mode) return;
@@ -808,8 +795,7 @@ $('#auto').addEventListener('click',() => {
   }
 });
 $('#add-lesson').addEventListener('click',() => openEditor());
-$('#mobile-add').addEventListener('click',() => openEditor());
-$('#mobile-lesson').addEventListener('change',event => setLesson(Number(event.target.value)));
+$('#lesson-picker').addEventListener('change',event => setLesson(Number(event.target.value)));
 for (const id of ['close-editor','cancel-editor']) $('#' + id).addEventListener('click',() => $('#lesson-editor').close());
 
 window.addEventListener('keydown',event => {
